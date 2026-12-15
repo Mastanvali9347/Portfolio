@@ -1,11 +1,53 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    let frameId;
+    let attempts = 0;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        if (window.lenis) {
+          window.lenis.scrollTo(target, { offset: -100, duration: 1.2 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      if (attempts++ < 120) frameId = requestAnimationFrame(scrollToTarget);
+    };
+
+    frameId = requestAnimationFrame(scrollToTarget);
+    return () => cancelAnimationFrame(frameId);
+  }, [location.pathname, location.hash]);
+
+  const handleNavClick = (href) => {
+    setMobileMenuOpen(false);
+    const destination = new URL(href, window.location.origin);
+
+    if (location.pathname === destination.pathname && location.hash === destination.hash && destination.hash) {
+      const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+      if (target) {
+        if (window.lenis) {
+          window.lenis.scrollTo(target, { offset: -100, duration: 1.2 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,10 +58,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
+    { name: "Home", href: "/#home" },
+    { name: "Skills", href: "/#skills" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Experience", href: "/#experience" },
     { name: "Resume", href: "/resume" },
   ];
 
@@ -33,8 +75,9 @@ export default function Navbar() {
             ? "bg-black/60 border-white/10"
             : "bg-transparent border-transparent"
             }`}
-        > <a
-          href="#home"
+        > <Link
+          to="/#home"
+          onClick={() => handleNavClick("/#home")}
           className="flex items-center group cursor-pointer"
         >
           <motion.div 
@@ -59,36 +102,28 @@ export default function Navbar() {
               Patan Mastanvali
             </span>
           </div>
-        </a>
+        </Link>
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.href.startsWith("/") ? (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="text-sm font-medium text-white/60 hover:text-gold transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ) : (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-sm font-medium text-white/60 hover:text-gold transition-colors"
-                >
-                  {link.name}
-                </a>
-              )
-            )}
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                to={link.href}
+                onClick={() => handleNavClick(link.href)}
+                className="text-sm font-medium text-white/60 hover:text-gold transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
 
-            <a
-              href="#contact"
+            <Link
+              to="/#contact"
+              onClick={() => handleNavClick("/#contact")}
               className="bg-white text-black px-6 py-2 rounded-full text-sm font-bold hover:bg-gold transition-all"
             >
               Hire Me
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Toggle */}
@@ -111,35 +146,24 @@ export default function Navbar() {
             className="absolute top-full left-0 right-0 p-6 md:hidden"
           >
             <div className="glass-card p-6 space-y-4">
-              {navLinks.map((link) =>
-                link.href.startsWith("/") ? (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block text-lg font-medium text-white/60 hover:text-gold"
-                  >
-                    {link.name}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block text-lg font-medium text-white/60 hover:text-gold"
-                  >
-                    {link.name}
-                  </a>
-                )
-              )}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="block text-lg font-medium text-white/60 hover:text-gold"
+                >
+                  {link.name}
+                </Link>
+              ))}
 
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
+              <Link
+                to="/#contact"
+                onClick={() => handleNavClick("/#contact")}
                 className="block bg-gold text-black text-center py-3 rounded-xl font-bold"
               >
                 Hire Me
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

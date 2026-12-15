@@ -9,15 +9,28 @@ export default function Hero() {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const matter =
-    "I am a QA Automation Engineer & Software Tester from Andhra Pradesh, India. I specialize in building robust test automation frameworks, ensuring top software quality, and streamlining test processes using Selenium, Cypress, Playwright, and API Testing tools (Postman, REST Assured). Passionate about identifying edge cases, optimizing CI/CD pipelines, and delivering defect-free, highly reliable applications that guarantee seamless user experiences.";
+  const matter = (
+    <>
+      I am a <strong>Frontend Developer from Andhra Pradesh, India</strong>,
+      specializing in building modern, responsive, and visually engaging web
+      applications. I have expertise in{" "}
+      <strong>
+        HTML, CSS, JavaScript, React.js, and modern frontend technologies
+      </strong>
+      , with a strong focus on creating intuitive user interfaces, seamless
+      user experiences, and high-performance websites. Passionate about
+      developing interactive web experiences, implementing advanced
+      animations, optimizing website performance, and transforming creative
+      ideas into functional, user-friendly digital solutions.
+    </>
+  );
 
   return (
     <section id="home" className="hero-section">
       {/* Background Video */}
       <div className="hero-video-container">
         <video autoPlay muted loop playsInline className="hero-video">
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-motion-of-white-particles-on-a-black-background-34509-large.mp4" type="video/mp4" />
+          <source src="/assets/patan-cinematic.mp4" type="video/mp4" />
         </video>
         <div className="hero-overlay"></div>
       </div>
@@ -32,7 +45,7 @@ export default function Hero() {
         >
           <div className="flex items-center gap-2 text-[#00f3ff] text-[10px] tracking-[0.3em] font-bold">
             <Terminal size={14} />
-            <span>QA_AUTOMATION_ENGINEER</span>
+            <span>FRONTEND_DEVELOPER</span>
           </div>
 
           <h1 className="hero-title">
