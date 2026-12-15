@@ -9,7 +9,16 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    if (!location.hash) return;
+    if (!location.hash) {
+      if (location.pathname === "/contact") {
+        if (window.lenis) {
+          window.lenis.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+      return;
+    }
 
     const targetId = decodeURIComponent(location.hash.slice(1));
     let frameId;
@@ -89,7 +98,7 @@ export default function Navbar() {
             PM
           </motion.div>
           
-          <div className="overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] max-w-0 group-hover:max-w-[250px] opacity-0 group-hover:opacity-100">
+          <div className="overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] max-w-0 group-hover:max-w-62.5 opacity-0 group-hover:opacity-100">
             <span 
               className="hidden md:block font-display font-bold tracking-wider text-xl whitespace-nowrap pl-3"
               style={{ 
@@ -118,8 +127,8 @@ export default function Navbar() {
             ))}
 
             <Link
-              to="/#contact"
-              onClick={() => handleNavClick("/#contact")}
+              to="/contact"
+              onClick={() => handleNavClick("/contact")}
               className="bg-white text-black px-6 py-2 rounded-full text-sm font-bold hover:bg-gold transition-all"
             >
               Hire Me
@@ -158,8 +167,8 @@ export default function Navbar() {
               ))}
 
               <Link
-                to="/#contact"
-                onClick={() => handleNavClick("/#contact")}
+                to="/contact"
+                onClick={() => handleNavClick("/contact")}
                 className="block bg-gold text-black text-center py-3 rounded-xl font-bold"
               >
                 Hire Me

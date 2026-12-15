@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar/Navbar";
@@ -11,6 +11,8 @@ import CustomCursor from "./components/CustomCursor/CustomCursor";
 import { ThemeProvider } from "./context/ThemeContext";
 import { PopupProvider } from "./context/PopupContext";
 import { useLenis } from "./hooks/useLenis";
+
+const Contact = lazy(() => import("./sections/Contact/Contact"));
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -46,6 +48,14 @@ export default function App() {
                     <Routes location={location}>
                       <Route path="/" element={<Home />} />
                       <Route path="/resume" element={<Resume />} />
+                      <Route
+                        path="/contact"
+                        element={
+                          <Suspense fallback={<div className="h-20" />}>
+                            <Contact />
+                          </Suspense>
+                        }
+                      />
                     </Routes>
                   </motion.div>
                 </AnimatePresence>
