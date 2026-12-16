@@ -42,7 +42,7 @@ const projects = [
     tech: ["Python", "OpenAI", "React", "Flask"],
     description: "An AI-powered conversational platform providing insights and wisdom from the Mahabharata using advanced LLMs.",
     features: ["Context-aware Chat", "Historical Insights", "Modern AI UI", "Multilingual Support"],
-    link: "https://mahabharath-ai.vercel.app",
+    link: "https://mahabharath.vercel.app",
     github: "https://github.com",
     image: "/assets/projects/mahabharath-ai.png",
     tags: ["AI", "Python"]

@@ -47,6 +47,14 @@ export default function ProjectsPage() {
 
   const projects = [
     {
+      title: "Mahabharath AI",
+      category: "AI",
+      image: "/assets/projects/mahabharath-ai.png",
+      tech: ["Python", "OpenAI", "React", "Flask"],
+      description: "An AI-powered conversational platform providing insights and wisdom from the Mahabharata through context-aware chat and a modern spiritual interface.",
+      link: "https://mahabharath.vercel.app"
+    },
+    {
       title: "Health-Consent-System",
       category: "Full Stack",
       image: healthImg,
